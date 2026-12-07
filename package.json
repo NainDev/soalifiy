@@ -1,0 +1,7 @@
+{
+  "name": "soalifiy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aplikasi ujian online: formulir peserta + panel admin (Firebase Realtime Database)",
+  "dependencies": { "firebase-admin": "^12.6.0" }
+}
