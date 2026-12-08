@@ -30,7 +30,7 @@ export default async function (el, id, u, ulang) {
     items.forEach(it => { const sid = uid(); no++; n++; w[`soal/${id}/${sid}`] = { ...it.soal, no }; w[`kunci/${id}/${sid}`] = Object.keys(it.kunci).length ? it.kunci : { a: "null" }; });
     if (n > 1000) throw new Error("Maksimal 1000 soal per ujian."); await tulis(w, n);
   };
-  const keBank = async it => { await F.set("bank/" + uid(), { ...it.soal, ...it.kunci }); };
+  const keBank = async it => { await F.set("bank/" + F.uidSaya() + "/" + uid(), { ...it.soal, ...it.kunci }); };
   gambar();
   /* filter */
   $("#s-c", el).oninput = debounce(e => { cari = e.target.value; gambar(); }, 150); $("#s-t", el).onchange = e => { ft = e.target.value; gambar(); }; $("#s-k", el).onchange = e => { fk = e.target.value; gambar(); };
@@ -68,7 +68,7 @@ export default async function (el, id, u, ulang) {
   el.addEventListener("drop", async e => { const r = e.target.closest(".sr"); if (!r || !dari || r.dataset.id == dari) return; e.preventDefault(); const L = urut(), i = L.findIndex(x => x.id == dari), j = L.findIndex(x => x.id == r.dataset.id); dari = null; try { await geser(L, i, j); } catch (x) { toast(F.galat(x), "err"); } });
   /* dari bank */
   $("#s-bank", el).onclick = async () => {
-    const B = (await F.get("bank")).val() || {}, ids = Object.keys(B);
+    const B = (await F.get("bank/" + F.uidSaya())).val() || {}, ids = Object.keys(B);
     if (!ids.length) return toast("Bank soal masih kosong.", "err");
     const wrap = document.createElement("div"); wrap.innerHTML = `<div class="sch" style="position:relative;margin-bottom:.8rem"><input class="inp" id="bk-c" placeholder="Cari di bank soal…"></div><div class="ls" id="bk-l" style="max-height:48vh;overflow:auto"></div>`;
     const pilih = new Set(), isi = () => { const c = $("#bk-c", wrap).value.toLowerCase(); $("#bk-l", wrap).innerHTML = ids.filter(k => !c || (B[k].q || "").toLowerCase().includes(c)).map(k => `<label class="it" style="cursor:pointer"><input type="checkbox" data-b="${k}" ${pilih.has(k) ? "checked" : ""}><span class="tt"><b>${esc(B[k].q || "(soal bergambar)")}</b><small>${TIPE[B[k].t]}${B[k].kat ? " · " + esc(B[k].kat) : ""}</small></span></label>`).join(""); };
