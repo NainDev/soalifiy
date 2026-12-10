@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234a8dff'/%3E%3Cstop offset='1' stop-color='%232a52d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>soalifiy.my.id | Ujian online</title>
+<meta name="description" content="Layanan ujian online: peserta cukup memasukkan kode, pengajar mendapat nilai dan statistik yang rapi.">
+<link rel="stylesheet" href="assets/css/app.css?v=2">
+<link rel="stylesheet" href="assets/css/beranda.css?v=2">
+</head>
+<body>
+<header class="hd"><div class="w hd-in">
+  <a class="brand" href="./"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a>
+  <nav class="tn" aria-label="Navigasi utama"><a href="#alur">Cara kerja</a><a href="#pengajar">Untuk pengajar</a></nav>
+  <span class="sp"></span><a class="btn sm" href="admin.html">Masuk pengajar</a>
+  <button class="ib" type="button" data-tema aria-label="Ganti tema"></button>
+</div></header>
+<main>
+<section class="hero">
+  <div class="w bh">
+    <div class="bh-l">
+      <h1>Ujian online yang <span class="hl">tenang</span> dikerjakan, rapi diperiksa.</h1>
+      <p class="lead">Masukkan kode dari pengajar, isi nama, lalu kerjakan. Nilai tampil setelah selesai, sesuai pengaturan pengajar.</p>
+      <a class="kelola" href="https://www.instagram.com/nainnfr?evlk=ajlrYnM2NnRrYjlt" target="_blank" rel="noopener noreferrer" aria-label="Website dikelola oleh @naindev, buka Instagram di tab baru">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+        <span>Website dikelola oleh <b>@naindev</b></span>
+      </a>
+      <figure class="lembar" aria-hidden="true">
+        <svg viewBox="0 0 320 150" width="320" height="150" focusable="false">
+          <g transform="rotate(-4 90 80)"><rect x="22" y="14" width="168" height="122" rx="12" class="l-k"/>
+            <path d="M44 44h104M44 70h120M44 96h86" class="l-g"/>
+            <path d="M40 40l5 5 9-10M40 66l5 5 9-10" class="l-t t1"/><path d="M40 92l5 5 9-10" class="l-t t2"/></g>
+          <g transform="rotate(5 240 80)"><rect x="180" y="26" width="112" height="96" rx="12" class="l-k l-b"/>
+            <text x="236" y="82" text-anchor="middle" class="l-n">A+</text><path d="M204 100h64" class="l-u"/></g>
+          <g transform="rotate(38 150 110)"><rect x="124" y="104" width="86" height="12" rx="3" class="l-p"/><path d="M124 104l-14 6 14 6z" class="l-pt"/></g>
+        </svg>
+      </figure>
+    </div>
+    <div class="bh-r">
+      <form class="kartu-kode" id="f" novalidate>
+        <label class="lbl" for="k">Kode ujian</label>
+        <input class="inp kode" id="k" maxlength="12" placeholder="Contoh: AB12CD" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="e">
+        <p class="err" id="e" role="alert"></p>
+        <button class="btn pr lg" type="submit">Mulai mengerjakan</button>
+        <p class="hint">Tanpa akun. Kode 3 sampai 12 huruf atau angka.</p>
+      </form>
+      <div class="contoh" role="group" aria-label="Contoh tampilan soal">
+        <div class="contoh-h"><span class="qno">1</span><span>Contoh tampilan soal</span></div>
+        <p class="q">Berapa hasil dari 3 × (4 + 2)?</p>
+        <div class="opts" id="demo">
+          <button class="opt" type="button" aria-pressed="false"><span class="mk">A</span><span>12</span></button>
+          <button class="opt" type="button" aria-pressed="false"><span class="mk">B</span><span>18</span></button>
+          <button class="opt" type="button" aria-pressed="false"><span class="mk">C</span><span>14</span></button>
+        </div>
+        <p class="cn">Hanya contoh. Pilihanmu di sini tidak disimpan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w al" id="alur">
+  <h2 class="h2" data-rev>Dari kode sampai <span class="sorot">nilai</span>, empat langkah.</h2>
+  <ol class="lk">
+    <li data-rev style="--i:0"><span class="no">1</span><h3>Masukkan kode</h3><p>Pengajar membagikan kode atau tautan ujian.</p></li>
+    <li data-rev style="--i:1"><span class="no">2</span><h3>Isi nama</h3><p>Pengajar bisa menambah kolom lain, misalnya kelas.</p></li>
+    <li data-rev style="--i:2"><span class="no">3</span><h3>Kerjakan soal</h3><p>Pilih jawaban, tandai yang ragu, pindah antar soal. Jawaban tersimpan otomatis.</p></li>
+    <li data-rev style="--i:3"><span class="no">4</span><h3>Lihat nilai</h3><p>Tampil langsung atau setelah ujian ditutup, tergantung pengaturan pengajar.</p></li>
+  </ol>
+</section>
+
+<div class="pj-band">
+<section class="w pj" id="pengajar">
+  <div class="pj-h" data-rev>
+    <h2 class="h2">Untuk pengajar</h2>
+    <p>Susun ujian, bagikan kode, dan pantau hasilnya dari satu panel. Akun baru aktif setelah disetujui owner.</p>
+    <div class="pj-a"><a class="btn ak" href="admin.html#daftar">Daftar pengajar</a><a class="btn" href="admin.html">Masuk</a></div>
+  </div>
+  <div>
+    <dl class="jenis" data-rev>
+      <dt>Tujuh jenis soal</dt>
+      <dd>Satu ujian boleh mencampur semuanya. Soal juga bisa memakai gambar.</dd>
+      <ul aria-label="Jenis soal"><li>Pilihan ganda</li><li>Pilihan ganda kompleks</li><li>Benar atau salah</li><li>Isian singkat</li><li>Uraian</li><li>Menjodohkan</li><li>Mengurutkan</li></ul>
+    </dl>
+    <dl class="fitur">
+      <div data-rev style="--i:0"><dt>Impor dari Excel atau CSV</dt><dd>Unggah file .xlsx atau .csv, soal langsung masuk ke ujian.</dd></div>
+      <div data-rev style="--i:1"><dt>Bank soal</dt><dd>Simpan soal sekali, pakai di banyak ujian.</dd></div>
+      <div data-rev style="--i:2"><dt>Pantau langsung</dt><dd>Lihat siapa yang sedang mengerjakan dan tambah waktu bila perlu.</dd></div>
+      <div data-rev style="--i:3"><dt>Papan peringkat dan statistik</dt><dd>Peringkat nilai tertinggi, sebaran nilai, dan soal yang paling banyak salah.</dd></div>
+      <div data-rev style="--i:4"><dt>Soal tidak bisa disalin</dt><dd>Pindah tab atau jendela dicatat sebagai peringatan. Ini pencegahan, bukan jaminan mutlak.</dd></div>
+    </dl>
+  </div>
+</section>
+</div>
+</main>
+<footer class="ft w">
+  <div class="ft-r"><span class="ft-l">© 2026 soalifiy.my.id<em>Sistem Dikelola oleh <b>NainDev</b></em></span><nav aria-label="Tautan kaki"><a href="./">Peserta</a><a href="admin.html">Masuk pengajar</a><a href="admin.html#daftar">Daftar pengajar</a></nav></div>
+  <div class="ft-big" aria-hidden="true">soalifiy</div>
+</footer>
+<script src="firebase-config.js"></script>
+<script type="module" src="assets/js/beranda.js?v=2"></script>
+</body></html>
