@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel pengajar | soalifiy.com</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234a8dff'/%3E%3Cstop offset='1' stop-color='%232a52d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/ujian.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div id="boot" class="bootx"><div class="spin"></div></div>
+
+<section id="login" class="w center" hidden>
+  <div class="cd auth duo">
+    <div class="art" aria-hidden="true">
+      <img class="on" data-art="m" src="assets/img/login-masuk.jpg" width="600" height="480" alt="">
+      <img data-art="d" src="assets/img/login-daftar.jpg" width="600" height="480" alt="" loading="lazy">
+    </div>
+    <div class="pane">
+      <a class="brand" href="./"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a>
+      <div class="seg" role="tablist" data-on="m"><button type="button" class="on" data-tab="m" role="tab" aria-selected="true">Masuk</button><button type="button" data-tab="d" role="tab" aria-selected="false">Daftar</button></div>
+      <div class="stack">
+        <form id="lf" class="sp-p on" data-p="m" novalidate>
+          <h1>Masuk pengajar</h1><p class="auth-sub">Kelola ujian, soal, dan hasil peserta.</p>
+          <div class="fg"><label class="lbl" for="em">Email</label><input class="inp" id="em" type="email" autocomplete="username" placeholder="email@contoh.com"></div>
+          <div class="fg"><label class="lbl" for="pw">Kata sandi</label><input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Kata sandi"></div>
+          <p class="hint" id="le" role="alert" style="color:var(--no)"></p>
+          <button class="btn pr lg" id="lg" style="width:100%" type="submit"><span>Masuk</span></button>
+        </form>
+        <form id="rf" class="sp-p" data-p="d" novalidate inert>
+          <h1>Daftar pengajar</h1><p class="auth-sub">Akun baru aktif setelah disetujui owner.</p>
+          <div class="fg"><label class="lbl" for="rn">Nama lengkap</label><input class="inp" id="rn" maxlength="80" autocomplete="name" placeholder="Nama yang tampil"></div>
+          <div class="fg"><label class="lbl" for="re">Email</label><input class="inp" id="re" type="email" autocomplete="username" placeholder="email@contoh.com"></div>
+          <div class="fg"><label class="lbl" for="rp">Kata sandi</label><input class="inp" id="rp" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter"></div>
+          <p class="hint" id="rerr" role="alert" style="color:var(--no)"></p>
+          <button class="btn pr lg" id="rg" style="width:100%" type="submit"><span>Buat akun</span></button>
+        </form>
+      </div>
+      <p class="auth-foot"><a href="./">Kembali ke halaman peserta</a><a href="#" id="lp">Lupa password? Reset</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="nonadmin" class="w center" hidden>
+  <div class="cd auth duo">
+    <div class="art" aria-hidden="true">
+      <img class="on" src="assets/img/login-daftar.jpg" width="600" height="480" alt="">
+    </div>
+    <div class="pane">
+      <a class="brand" href="./"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a>
+      <h2 id="pj" class="auth-t"></h2>
+      <p id="pmsg" class="auth-sub"></p>
+      <div class="auth-act"><button class="btn pr" id="pa" type="button"></button><button class="btn" id="na-out" type="button">Keluar</button></div>
+    </div>
+  </div>
+</section>
+
+<div id="shell" hidden>
+  <header class="hd"><div class="w hd-in">
+    <button class="ib mnu" id="mnu" type="button" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="#/dashboard"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a>
+    <span class="sp"></span>
+    <a class="btn sm" href="owner.html" id="lown" hidden>Halaman owner</a>
+    <a class="btn sm" href="./" target="_blank" rel="noopener" id="lhp">Halaman peserta</a>
+    <button class="ib" type="button" data-tema aria-label="Ganti tema"></button>
+  </div></header>
+  <div class="w sh">
+    <aside class="side" id="side"></aside>
+    <main id="view" class="vw"></main>
+  </div>
+  <nav class="bnav" id="bnav"></nav>
+</div>
+
+<script src="firebase-config.js"></script>
+<script src="assets/js/grader.js"></script>
+<script type="module" src="assets/js/admin.js"></script>
+</body></html>
