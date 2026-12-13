@@ -1,0 +1,48 @@
+/* Halaman dokumen: Syarat & Ketentuan, Kebijakan Privasi, Bantuan.
+   Kolom baca sempit supaya nyaman, daftar isi menempel di samping saat layar lebar. */
+.dok-hero{background:var(--soft);border-bottom:1px solid var(--bd)}
+.dok-hero .w{padding:2.6rem 0 2.4rem}
+.dok-hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.05em;line-height:1.08;max-width:18ch}
+.dok-hero p{color:var(--mu);margin-top:.9rem;max-width:58ch;font-size:1.05rem;line-height:1.7}
+.dok-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.dok{display:grid;gap:2rem;padding:2.4rem 0 3.4rem}
+@media(min-width:900px){.dok{grid-template-columns:230px minmax(0,1fr);gap:3.4rem}}
+.toc{display:none}
+@media(min-width:900px){.toc{display:block;position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}}
+.toc p{font-size:.78rem;font-weight:800;color:var(--mu);margin-bottom:.5rem;padding-left:.7rem}
+.toc a{display:block;padding:.4rem .7rem;border-radius:10px;color:var(--mu);text-decoration:none;font-size:.88rem;font-weight:600;line-height:1.4;transition:background .15s,color .15s}
+.toc a:hover{background:var(--akl);color:var(--tx)}
+.toc a.on{background:var(--lt);color:var(--pr);font-weight:800}
+.isi{min-width:0;max-width:720px}
+.isi section{scroll-margin-top:84px;padding-bottom:1.8rem;margin-bottom:1.8rem;border-bottom:1px solid var(--bd)}
+.isi section:last-of-type{border-bottom:0}
+.isi h2{font-family:var(--dsp);font-size:1.45rem;font-weight:800;letter-spacing:-.035em;line-height:1.25;margin-bottom:.8rem;display:flex;gap:.7rem;align-items:baseline}
+.isi h2 .nm{flex:none;display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 .4rem;border-radius:10px;background:var(--ak);color:var(--akt);font-size:.95rem;transform:translateY(-2px)}
+.isi h3{font-size:1.02rem;font-weight:800;margin:1.1rem 0 .35rem}
+.isi p,.isi li{color:var(--tx);line-height:1.75;font-size:1rem}
+.isi p+p{margin-top:.75rem}
+.isi ul,.isi ol{margin:.6rem 0 .2rem 1.2rem;display:grid;gap:.4rem}
+.isi li::marker{color:var(--pr);font-weight:800}
+.isi a{font-weight:700}
+.isi code{background:var(--sf2);border:1px solid var(--bd);border-radius:6px;padding:.05rem .4rem;font-size:.88em}
+.kotak{margin:1.2rem 0;padding:1.1rem 1.2rem;border:1.5px solid var(--tx);border-radius:16px;background:var(--akl);box-shadow:4px 4px 0 var(--ak)}
+.kotak h3{margin-top:0;font-family:var(--dsp);font-size:1.1rem}
+.kotak ul{margin-bottom:0}
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--bd);border-radius:14px;background:var(--sf)}
+.tbl table{min-width:520px}.tbl th{background:var(--sf2)}.tbl td{vertical-align:top;font-size:.92rem}
+/* bantuan: pertanyaan yang bisa dibuka */
+.faq-g{margin-bottom:2.2rem}
+.faq-g>h2{font-family:var(--dsp);font-size:1.4rem;font-weight:800;letter-spacing:-.035em;margin-bottom:.9rem}
+.faq{border:1px solid var(--bd);border-radius:14px;background:var(--sf);margin-bottom:.55rem;transition:border-color .15s,box-shadow .2s}
+.faq:hover{border-color:var(--ib)}
+.faq[open]{border-color:var(--tx);box-shadow:4px 4px 0 var(--ak)}
+.faq summary{list-style:none;display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.7rem 1.1rem;font-weight:700;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--lt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232556d8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/12px no-repeat;transition:transform .25s var(--ease)}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq .jwb{padding:0 1.1rem 1.1rem;color:var(--mu);line-height:1.75}
+.faq .jwb p+p{margin-top:.6rem}
+.hubungi{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:1.2rem 1.3rem;border-radius:18px;background:var(--bn,#14213d);color:#fff;margin-top:1rem}
+:root[data-theme=dark] .hubungi{background:#1c2547}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hubungi{background:#1c2547}}
+.hubungi div{flex:1 1 260px}.hubungi b{font-family:var(--dsp);font-size:1.15rem}.hubungi p{color:#c4cde8;font-size:.92rem;margin-top:.2rem}
