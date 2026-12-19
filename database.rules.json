@@ -12,7 +12,8 @@
       ".write": "auth != null && root.child('owner').child(auth.uid).val() === true",
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".validate": "newData.isBoolean()"
+        ".validate": "newData.isBoolean()",
+        ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && !data.exists() && newData.val() === true && root.child('guru').child($uid).child('status').val() === 'menunggu'"
       }
     },
     "guru": {
@@ -32,7 +33,8 @@
           ".validate": "newData.isNumber()"
         },
         "status": {
-          ".validate": "newData.isString() && newData.val().matches(/^(menunggu|aktif|nonaktif)$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^(menunggu|aktif|nonaktif)$/)",
+          ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && data.val() === 'menunggu' && newData.val() === 'aktif'"
         },
         "$other": {
           ".validate": false
@@ -654,6 +656,16 @@
         "$other": {
           ".validate": false
         }
+      }
+    },
+    "pengaturan": {
+      ".read": true,
+      ".write": "auth != null && root.child('owner').child(auth.uid).val() === true",
+      "logo": {
+        ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 60000 && newData.val().matches(/^data:image\\/(png|webp|jpeg|gif);base64,/))"
+      },
+      "$other": {
+        ".validate": false
       }
     }
   }
