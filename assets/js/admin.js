@@ -109,15 +109,24 @@ $("#lp").onclick = e => {
 /* ---- status akun ---- */
 let poll = null;
 const berhenti = () => { clearInterval(poll); poll = null; };
+function berhasil(u) {
+  berhenti();
+  $$(".toast").forEach(t => t.remove());
+  $("#pj").textContent = "Verifikasi berhasil";
+  $("#pmsg").textContent = "Emailmu sudah terkonfirmasi dan akunmu aktif. Sebentar lagi kamu masuk ke dashboard.";
+  $("#pa").hidden = true; $("#pb").hidden = true;
+  tampil("nonadmin");
+  return new Promise(ok => setTimeout(ok, 3000));
+}
 function cekEmail(u, terkirim = true, alasan = "") {
   berhenti();
   $("#pj").textContent = "Cek emailmu";
   $("#pmsg").textContent = (terkirim ? "Kami sudah kirim tautan konfirmasi ke " : "Tautan konfirmasi belum terkirim ke ") + (u.email || "emailmu") + (terkirim ? ". Klik tautannya, lalu kembali ke sini. Belum ketemu? Cek folder spam ya." : ". " + (alasan ? alasan + " " : "") + "Coba kirim ulang dengan tombol di bawah.");
-  const a = $("#pa"), r = $("#pb"); a.textContent = "Saya sudah konfirmasi"; r.hidden = false; r.textContent = "Kirim ulang email";
+  const a = $("#pa"), r = $("#pb"); a.hidden = false; a.textContent = "Saya sudah konfirmasi"; r.hidden = false; r.textContent = "Kirim ulang email";
   const lanjut = async (diam) => {
     try {
       const x = await F.muatUlangUser();
-      if (x && x.emailVerified) { berhenti(); return masuk(x); }
+      if (x && x.emailVerified) { berhenti(); if (await aktifkanDulu(x)) await berhasil(x); return masuk(x); }
       if (!diam) toast("Emailmu belum terkonfirmasi. Klik dulu tautan di emailnya ya.", "err");
     } catch (e) { if (!diam) toast(F.galat(e), "err"); }
   };
@@ -128,7 +137,8 @@ function cekEmail(u, terkirim = true, alasan = "") {
     catch (e) { toast(F.galat(e), "err"); }
     setTimeout(() => { r.disabled = false; }, 15000);
   };
-  poll = setInterval(() => lanjut(true), 6000);
+  poll = setInterval(() => lanjut(true), 3000);
+  document.onvisibilitychange = () => { if (!document.hidden && poll) lanjut(true); };
   tampil("nonadmin");
 }
 function tahan(u, g, gagal) {
@@ -145,6 +155,16 @@ async function aktifkan(u, g) {
   if (!g) { await F.set("guru/" + u.uid, { nama: (u.displayName || (u.email || "Pengajar").split("@")[0]).slice(0, 80), email: u.email || "pengajar", status: "menunggu", dibuat: F.now() }); }
   await F.update("", { ["admins/" + u.uid]: true, ["guru/" + u.uid + "/status"]: "aktif" });
 }
+async function aktifkanDulu(u) {
+  try {
+    const adm = (await F.get("admins/" + u.uid)).val() === true;
+    if (adm) return true;
+    const r = await F.get("guru/" + u.uid);
+    if (r.exists() && r.val().status == "nonaktif") return false;
+    await aktifkan(u, r.exists() ? r.val() : null);
+    return true;
+  } catch { return false; }
+}
 async function masuk(u, ulang) {
   berhenti(); $("#pb").hidden = true; $("#pa").hidden = false;
   let adm = false, own = false, g = null;
@@ -158,6 +178,7 @@ async function masuk(u, ulang) {
     if (!u.emailVerified) return cekEmail(u);
     if (ulang) return tahan(u, g, ulang);
     try { await aktifkan(u, g); } catch (e) { return tahan(u, g, F.galat(e)); }
+    if (!ulang) await berhasil(u);
     return masuk(u, "datanya belum tersimpan");
   }
   user = u; kerangka(own); tampil("shell"); if (!location.hash) location.hash = "#/dashboard"; rute(); autoNilai(m => toast(m, "ok"));
