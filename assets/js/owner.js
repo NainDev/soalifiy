@@ -13,7 +13,6 @@ async function rute() {
   const k = location.hash.replace(/^#\/?/, "").split("/")[0], arg = location.hash.replace(/^#\/?/, "").split("/").slice(1);
   tab = TAB[k] ? k : "pengajar";
   $$("#otabs a").forEach(a => { const on = a.dataset.k == tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  $("#set-w").hidden = tab != "pengajar";
   if (bersihTab) { try { bersihTab(); } catch {} bersihTab = null; }
   const n = ++seq, v = $("#view");
   if (tab == "pengajar") return gambar();
