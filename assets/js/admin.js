@@ -88,7 +88,21 @@ $("#rf").addEventListener("submit", async ev => {
     let terkirim = true, alasan = "";
     try { await F.kirimVerifikasi(c.user); } catch (x) { terkirim = false; alasan = F.galat(x); }
     mendaftar = false; cekEmail(c.user, terkirim, alasan);
-  } catch (x) { mendaftar = false; e.textContent = F.galat(x); }
+  } catch (x) {
+    /* percobaan daftar sebelumnya sudah membuat akunnya tapi emailnya belum dikonfirmasi: lanjutkan dari situ */
+    if (/email-already-in-use/.test((x && x.code) || "")) {
+      try {
+        const u = (await F.masukEmail(em, pw)).user;
+        if (u.emailVerified) { mendaftar = false; return await masuk(u); }
+        if (!(await F.get("guru/" + u.uid)).exists() && !(await F.get("admins/" + u.uid)).val()) await F.set("guru/" + u.uid, { nama, email: em, status: "menunggu", dibuat: F.now() });
+        let terkirim = true, alasan = "";
+        try { await F.kirimVerifikasi(u); } catch (y) { terkirim = false; alasan = F.galat(y); }
+        mendaftar = false; cekEmail(u, terkirim, alasan); b.disabled = false; b.querySelector("span").textContent = "Buat akun"; return;
+      } catch { x = Object.assign(new Error("x"), { code: "auth/email-already-in-use-lama" }); }
+    }
+    mendaftar = false;
+    e.textContent = x.code == "auth/email-already-in-use-lama" ? "Email ini sudah terdaftar dengan kata sandi yang berbeda. Masuk saja, atau pakai Lupa kata sandi kalau lupa." : F.galat(x);
+  }
   b.disabled = false; b.querySelector("span").textContent = "Buat akun";
 });
 
