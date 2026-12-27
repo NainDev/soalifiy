@@ -72,9 +72,12 @@ export const galat = e => {
   if (/expired-action-code|invalid-action-code/.test(c)) return "Tautan verifikasinya sudah kedaluwarsa atau pernah dipakai.";
   if (/unauthorized-domain/.test(c)) return "Domain situs ini belum didaftarkan di Firebase. Tambahkan di Authentication, Settings, Authorized domains.";
   if (/too-many-requests/.test(c)) return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi ya.";
+  if (/quota-exceeded/.test(c)) return "Batas kirim email harian Firebase sudah habis. Coba lagi besok atau naikkan paket proyek Firebase.";
+  if (/invalid-api-key|api-key-not-valid|app-not-authorized/.test(c + m)) return "API key Firebase ditolak. Cek firebase-config.js, dan pembatasan API key di Google Cloud Console (Credentials) kalau ada.";
+  if (/internal-error/.test(c)) return "Firebase gagal mengirim email (internal-error). Cek Authentication, Templates, dan pastikan Email/Password aktif.";
   if (/network/.test(c)) return "Internetmu sedang bermasalah. Coba lagi sebentar lagi ya.";
   if (/operation-not-allowed|admin-restricted/.test(c)) return "Cara masuk ini belum diaktifkan. Aktifkan Anonymous dan Email/Password di Firebase Authentication.";
   // Galat teknis (bawaan peramban atau Firebase) tidak ditampilkan mentah ke pengguna.
-  if (!m || c || e instanceof TypeError || e instanceof ReferenceError || e instanceof RangeError || e instanceof SyntaxError || /^Firebase:/.test(m)) return "Ada yang tersendat di sistem. Muat ulang halaman lalu coba lagi ya.";
+  if (!m || c || e instanceof TypeError || e instanceof ReferenceError || e instanceof RangeError || e instanceof SyntaxError || /^Firebase:/.test(m)) return "Ada yang tersendat di sistem. Muat ulang halaman lalu coba lagi ya." + (c ? ` (kode: ${c})` : "");
   return m;
 };
