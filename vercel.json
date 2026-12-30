@@ -4,6 +4,9 @@
     "api/nilai.js": {
       "includeFiles": "assets/js/grader.js",
       "maxDuration": 15
+    },
+    "api/sitemap.js": {
+      "maxDuration": 10
     }
   },
   "headers": [
@@ -20,7 +23,7 @@
         },
         {
           "key": "Referrer-Policy",
-          "value": "no-referrer"
+          "value": "strict-origin-when-cross-origin"
         }
       ]
     }
@@ -29,6 +32,10 @@
     {
       "source": "/artikel/:slug",
       "destination": "/baca"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
     }
   ]
 }
