@@ -1,0 +1,69 @@
+/* Bahasa tampilan beranda: navbar pil, kartu bersudut besar, aksen serif miring, bingkai browser */
+body.bn{--rr:28px;--sh3:0 1px 0 rgba(255,255,255,.9) inset,0 28px 60px -34px rgba(58,70,184,.38),0 2px 8px rgba(10,10,58,.04);
+  background:radial-gradient(820px 560px at 104% 6%,rgba(150,160,255,.3),transparent 66%),radial-gradient(640px 460px at -8% 42%,rgba(176,186,255,.2),transparent 66%),var(--bg)}
+.bn .sf{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:var(--pr);letter-spacing:-.01em}
+
+/* navbar melayang */
+.bn .hd{position:sticky;top:12px;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 14px;box-shadow:none}
+.bn .hd-in{width:min(1120px,100%);height:auto;min-height:64px;margin:0 auto;padding:8px 10px 8px 20px;gap:.6rem;background:color-mix(in srgb,var(--sf) 88%,transparent);border:1px solid var(--bd);border-radius:999px;box-shadow:var(--sh3);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.bn .hd .sp{display:none}
+.bn .tn{margin:0 auto;gap:2px}
+.bn .tn a{border-radius:999px;padding:.55rem 1rem;font-weight:500;color:var(--mu)}
+.bn .tn a:hover,.bn .tn a[aria-current]{background:var(--lt);color:var(--pr)}
+.bn .hd .hd-m{background:var(--tx);color:var(--bg);border:0;border-radius:999px;padding:.4rem 1.2rem;min-height:44px;box-shadow:none;gap:.5rem;font-weight:600}
+.bn .hd .hd-m:hover{background:var(--prd);color:#fff}
+.bn .hd .hd-m .i{width:16px;height:16px;stroke:currentColor}
+.bn .hd .ib{border-radius:50%}
+.bn .mn{margin:8px 14px 0;border:1px solid var(--bd);border-radius:24px;background:var(--sf);box-shadow:var(--sh3);overflow:hidden}
+
+/* judul */
+.bn h1{font-size:clamp(2.35rem,5.6vw,4.1rem);font-weight:600;line-height:1.04;letter-spacing:-.035em}
+.bn .h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-align:left}
+.bn .hb{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 .2rem}
+.bn .btn.dk{background:var(--tx);color:var(--bg);border:0;border-radius:999px;box-shadow:0 16px 28px -18px rgba(10,10,58,.7);gap:.55rem;font-weight:600}
+.bn .btn.dk:hover{background:var(--prd);color:#fff}
+.bn .btn.dk .i{width:18px;height:18px;stroke:currentColor}
+.bn .btn.ol{background:transparent;color:var(--tx);border:1.5px solid var(--bd2);border-radius:999px;box-shadow:none;font-weight:600}
+.bn .btn.ol:hover{background:var(--sf);border-color:var(--pr);color:var(--pr)}
+
+/* kartu kode dalam bingkai browser */
+.bn .kartu-kode{border-radius:var(--rr);overflow:hidden;box-shadow:var(--sh3),0 0 0 6px rgba(255,255,255,.55)}
+.bn .kk-h{display:flex;align-items:center;gap:7px;padding:.85rem 1.1rem;background:var(--sf2);border-bottom:1px solid var(--bd);font-size:.8rem;font-weight:500;color:var(--mu)}
+.bn .kk-h i{width:10px;height:10px;border-radius:50%;background:var(--bd2);flex:none}
+.bn .kk-h span{flex:1;margin-left:.6rem;padding:.3rem .9rem;border-radius:999px;background:var(--sf);border:1px solid var(--bd)}
+.bn .kk-t{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;margin:0 0 .9rem}
+
+/* strip kenapa mudah dipakai */
+.bn .ws{display:flex;align-items:center;gap:1.6rem;margin:2.4rem 0 1.2rem;padding:1.3rem 1.8rem;background:color-mix(in srgb,var(--lt) 70%,var(--sf));border:1px solid var(--bd);border-radius:26px;box-shadow:0 18px 40px -32px rgba(58,70,184,.5)}
+.bn .ws-h{flex:none;font-size:1.65rem;font-weight:600;line-height:1.08;letter-spacing:-.03em;padding-right:1.6rem;border-right:1px solid var(--bd2)}
+.bn .ws-h .sf{font-size:1.1em}
+.bn .angka{flex:1;display:flex;gap:1.4rem;margin:0;padding:0;list-style:none}
+.bn .angka li,.bn .angka li:hover{display:flex;align-items:center;gap:.8rem;flex:1;padding:0;background:none;border:0;box-shadow:none;transform:none;font-weight:500;line-height:1.35;color:var(--tx)}
+.bn .wi{flex:none;width:52px;height:52px;border-radius:16px;background:var(--sf);display:grid;place-items:center;box-shadow:0 10px 20px -14px rgba(58,70,184,.6)}
+.bn .wi .i{width:26px;height:26px;stroke:var(--pr);fill:none;stroke-width:1.7}
+@media(max-width:860px){.bn .ws{flex-direction:column;align-items:flex-start;gap:1rem;padding:1.2rem}.bn .ws-h{border:0;padding:0}.bn .angka{flex-direction:column;gap:.9rem;width:100%}}
+
+/* kartu bagian lain */
+.bn .lm li,.bn .fl article,.bn .gk article,.bn .ar li,.bn .fq{background:var(--sf);border:1px solid var(--bd);border-radius:24px;box-shadow:var(--sh3)}
+.bn .glh .biru{border-radius:var(--rr)}
+
+/* footer kolom */
+.bn .ft-r,.bn .ft-big{display:none}
+.bn .ft{padding-bottom:28px}
+.bn .fk{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem 2.4rem;padding:2.4rem 2.6rem 1.6rem;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rr);box-shadow:var(--sh3)}
+.bn .fk-b p{margin:.7rem 0 1rem;color:var(--mu);max-width:26ch}
+.bn .sos{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);box-shadow:0 8px 16px -12px rgba(58,70,184,.5);color:var(--tx)}
+.bn .sos:hover{color:var(--pr);border-color:var(--pr)}
+.bn .sos .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.bn .fk-c h3{font-size:1rem;font-weight:600;margin:0 0 .6rem}
+.bn .fk-c a{display:block;padding:.3rem 0;color:var(--mu);font-weight:500}
+.bn .fk-c a:hover{color:var(--pr)}
+.bn .fk-f{grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;border-top:1px solid var(--bd);font-size:.9rem;color:var(--mu)}
+.bn .fk-f a{margin-left:1.4rem;color:var(--mu)}
+.bn .fk-f a:hover{color:var(--pr)}
+@media(max-width:860px){.bn .fk{grid-template-columns:1fr 1fr;padding:1.8rem 1.5rem 1.4rem}.bn .fk-b{grid-column:1/-1}}
+@media(max-width:480px){.bn .fk{grid-template-columns:1fr}.bn .fk-f a{margin:0 1rem 0 0}.bn .hd-in{padding-left:14px}}
+.bn .angka li,.bn .angka li:hover{flex-direction:row;text-align:left;justify-content:flex-start}
+.bn .angka li span:last-child{display:block}
+
+@media(max-width:819px){.bn .hd .hd-m{display:none}.bn .hd-in{padding:8px 10px 8px 16px}.bn .hd-in .brand{margin-right:auto}}
