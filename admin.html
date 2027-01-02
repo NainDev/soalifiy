@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel pengajar | soalifiy.my.id</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234a8dff'/%3E%3Cstop offset='1' stop-color='%232a52d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=4">
+<link rel="stylesheet" href="assets/css/ujian.css?v=2">
+<link rel="stylesheet" href="assets/css/admin.css?v=9">
+<link rel="stylesheet" href="assets/css/tema.css?v=13">
+<link rel="stylesheet" href="assets/css/ringan.css?v=1">
+<link rel="stylesheet" href="assets/css/masuk.css?v=5">
+</head>
+<body>
+<div id="boot" class="bootx"><div class="spin"></div></div>
+
+<section id="login" class="w center" hidden>
+  <div class="cd auth duo">
+    <div class="art">
+      <div class="art-img" aria-hidden="true"><img class="art-pic" src="assets/img/login-ilustrasi.svg" width="520" height="440" alt=""></div>
+      <div class="art-t"><h2 class="art-h">Susun<br>Bagikan<br>Nilai</h2><p class="art-p">Masuk untuk melanjutkan ujian dan melihat hasil pesertamu.</p><div class="art-d" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="pane">
+      <div class="mk-top"><a class="brand" href="./"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a><a class="mk-back" href="./"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Beranda</span></a></div>
+      <div class="mk-body"><div class="stack">
+        <form id="lf" class="sp-p on" data-p="m" novalidate>
+          <div class="hh"><h1>Masuk ke soalifiy</h1><img class="hh-ik" src="assets/img/ikon/kunci.svg" width="84" height="84" alt=""></div>
+          <p class="auth-sub">Masuk ke akun pengajarmu untuk mengelola ujian.</p>
+          <p class="ok-note" id="lok" role="status" hidden></p>
+          <div class="fg"><label class="lbl" for="em">Email</label><input class="inp" id="em" type="email" autocomplete="username" placeholder="nama@email.com"></div>
+          <div class="fg"><label class="lbl" for="pw">Kata sandi</label><input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="Kata sandimu"></div>
+          <div class="mk-row"><button class="tp" type="button" data-tp="pw" aria-pressed="false">Tampilkan kata sandi</button><a href="#" id="lp">Lupa kata sandi?</a></div>
+          <p class="hint" id="le" role="alert" style="color:var(--no)"></p>
+          <button class="btn lg" id="lg" type="submit"><span>Masuk</span></button>
+          <p class="mk-sw">Belum punya akun? <button class="lnk" type="button" data-tab="d">Daftar</button></p>
+        </form>
+        <form id="rf" class="sp-p" data-p="d" novalidate inert>
+          <div class="hh"><h1>Buat akun pengajar</h1><span class="hh-ik hh-av" id="rpv" aria-hidden="true"></span></div>
+          <p class="auth-sub">Daftar dulu, lalu masuk dengan akun barumu. Konfirmasi emailmu lewat menu Pengaturan supaya semua fitur terbuka.</p>
+          <div class="lg-st"><p id="rlg">Langkah 1 dari 2</p><div class="lg-bar" aria-hidden="true"><i class="on"></i><i id="rb2"></i></div></div>
+          <p class="hint" id="rerr" role="alert" style="color:var(--no)"></p>
+          <div id="rs1">
+          <div class="fg"><label class="lbl" for="rn">Nama lengkap</label><input class="inp" id="rn" maxlength="80" autocomplete="name" placeholder="Nama yang mau ditampilkan"></div>
+          <div class="fg"><label class="lbl" for="re">Email</label><input class="inp" id="re" type="email" autocomplete="username" placeholder="nama@email.com"></div>
+          <div class="fg"><label class="lbl" for="rsk">Sekolah atau nama instansi</label><input class="inp" id="rsk" maxlength="100" autocomplete="organization" placeholder="Contoh: SMPN 1 Cirebon"></div>
+          <button class="btn lg" id="rnx" type="button"><span>Lanjutkan</span></button>
+          </div>
+          <div id="rs2" hidden>
+          <fieldset class="avf"><legend class="lbl">Pilih avatar</legend><div class="avg" id="rav" role="radiogroup" aria-label="Pilih avatar"></div></fieldset>
+          <div class="fg"><label class="lbl" for="rp">Kata sandi</label><input class="inp" id="rp" type="password" autocomplete="new-password" placeholder="Buat kata sandi"></div>
+          <div class="fg"><label class="lbl" for="rp2">Ketik ulang kata sandi</label><input class="inp" id="rp2" type="password" autocomplete="new-password" placeholder="Ketik ulang kata sandi"></div>
+          <div class="mk-row"><span class="mk-hint">Minimal 8 karakter ya.</span><button class="tp" type="button" data-tp="rp rp2" aria-pressed="false">Tampilkan kata sandi</button></div>
+          <button class="btn lg" id="rg" type="submit"><span>Buat akun</span></button>
+          <button class="btn lg ghost" id="rbk" type="button">Kembali</button>
+          </div>
+          <p class="setuju">Dengan mendaftar, kamu setuju dengan <a href="syarat.html" target="_blank" rel="noopener">Syarat dan Ketentuan</a> dan <a href="privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a>.</p>
+          <p class="mk-sw">Sudah punya akun? <button class="lnk" type="button" data-tab="m">Masuk</button></p>
+        </form>
+        <div id="rst" class="sp-p rst" data-p="s" role="status" aria-live="polite" inert></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="nonadmin" class="w center" hidden>
+  <div class="cd auth duo">
+    <div class="art">
+      <div class="art-img" aria-hidden="true"><div class="art-ik on"><img class="k1" src="assets/img/ikon/kunci.svg" width="128" height="128" alt=""><img class="k2" src="assets/img/ikon/pesan.svg" width="128" height="128" alt=""><img class="k3" src="assets/img/ikon/gembok.svg" width="128" height="128" alt=""><img class="k4" src="assets/img/ikon/orang.svg" width="128" height="128" alt=""></div></div>
+    </div>
+    <div class="pane">
+      <a class="brand" href="./"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a>
+      <h2 id="pj" class="auth-t"></h2>
+      <p id="pmsg" class="auth-sub"></p>
+      <div class="auth-act"><button class="btn pr" id="pa" type="button"></button><button class="btn" id="pb" type="button" hidden></button><button class="btn" id="na-out" type="button">Keluar</button></div>
+    </div>
+  </div>
+</section>
+
+<div id="shell" hidden>
+  <header class="hd"><div class="w hd-in">
+    <button class="ib mnu" id="mnu" type="button" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="#/dashboard"><span class="mono"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>soalifiy</span></a>
+    <span class="sp"></span>
+    <a class="btn sm" href="./" target="_blank" rel="noopener" id="lhp">Halaman peserta</a>
+    <button class="ib" type="button" data-tema aria-label="Ganti tema"></button>
+  </div></header>
+  <div class="w sh">
+    <aside class="side" id="side"></aside>
+    <div class="vcol"><div id="kunci-slot"></div><main id="view" class="vw"></main></div>
+  </div>
+  <nav class="bnav" id="bnav"></nav>
+</div>
+
+<script src="firebase-config.js"></script>
+<script src="assets/js/grader.js"></script>
+<script type="module" src="assets/js/admin.js?v=2"></script>
+</body></html>
